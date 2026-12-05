@@ -1,0 +1,109 @@
+﻿doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Faculty of Computing | Workshop Portal
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    header.portal-header
+      h1 Faculty of Computing — Practical Workshop Portal
+      p Register for upcoming technical sessions and view live seat availability.
+
+    main.container
+      section.card
+        h2 1. Workshop Schedule
+        table.schedule-table
+          thead
+            tr
+              th Session Code
+              th Topic
+              th Time Slot
+              th Venue
+          tbody
+            tr
+              td WS-101
+              td Full-Stack TypeScript & Pug
+              td 09:00 AM – 11:00 AM
+              td Main Lab 01
+            tr
+              td WS-102
+              td Applied Data Science Pipelines
+              td 11:30 AM – 01:30 PM
+              td Computing Auditorium
+            tr
+              td WS-103
+              td Linux Server & Git Workflows
+              td 02:30 PM – 04:30 PM
+              td Main Lab 02
+
+        h2 2. Student Registration
+        div#alert-box.callout.callout-info
+          strong Notice: 
+          span#alert-text All fields marked with * are required for lab allocation.
+
+        form#registration-form(novalidate)
+          .form-group
+            label(for="student-name") Full Name *
+            input#student-name(type="text", name="name", placeholder="e.g., K. S. Chonil Lakvindu", required)
+            small#name-feedback.feedback-msg
+
+          .form-group
+            label(for="student-email") University Email *
+            input#student-email(type="email", name="email", placeholder="e.g., 24cds1256@std.foc.ac.lk", required)
+            small#email-feedback.feedback-msg
+
+          .form-group
+            label(for="academic-year") Academic Year *
+            select#academic-year(name="year", required)
+              option(value="") -- Select Year --
+              option(value="1st Year") 1st Year (24/25 Intake)
+              option(value="2nd Year") 2nd Year
+              option(value="3rd Year") 3rd Year
+              option(value="4th Year") 4th Year
+
+          .form-group
+            label Select Workshop Session *
+            .radio-group
+              label.inline-label
+                input(type="radio", name="session", value="WS-101: TypeScript & Pug", checked)
+                | WS-101 (TypeScript & Pug)
+              label.inline-label
+                input(type="radio", name="session", value="WS-102: Data Science Pipelines")
+                | WS-102 (Data Science)
+              label.inline-label
+                input(type="radio", name="session", value="WS-103: Linux & Git")
+                | WS-103 (Linux & Git)
+
+          .form-group
+            label Lab Requirements (Optional)
+            .checkbox-group
+              label.inline-label
+                input#req-laptop(type="checkbox", name="requirements", value="Bringing Own Laptop")
+                | Bringing Own Laptop
+              label.inline-label
+                input#req-linux(type="checkbox", name="requirements", value="Need Ubuntu Dual-Boot/VM")
+                | Need Ubuntu VM
+
+          .button-group
+            button#submit-btn.btn-primary(type="submit") Register Attendee
+            button#reset-btn.btn-secondary(type="reset") Clear Form
+
+      section.card
+        .roster-header
+          h2 3. Live Attendee Roster
+          span#attendee-count.badge 0 Registered
+
+        table#roster-table.roster-table
+          thead
+            tr
+              th Name
+              th Email
+              th Year
+              th Session
+              th Notes
+          tbody#roster-body
+            tr#empty-row
+              td(colspan="5", style="text-align:center; color:#64748b;") No registrations yet. Be the first!
+
+    script(src="/js/app.js")

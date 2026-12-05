@@ -1,0 +1,59 @@
+:root {
+    --primary: #1e3a8a;
+    --primary-hover: #1d4ed8;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #cdb5e1;
+    --text: #0f172a;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui. -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+}
+
+.portal-header {
+    background: var(--primary);
+    color: white;
+    padding: 1.5rem 2rem;
+    border-bottom: 4px solid #0f172a;
+}
+
+.portal-header h1 { margin: 0 0 0.25rem 0; font-size: 1.5rem; }
+.portal-header p { margin: 0; opacity: 0.85; font-size: 0.95rem; }
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 1.5rem;
+    max-width: 1300px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+@media (max-width: 900px) {
+    .container { grid-template-columns: 1fr; }
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+h2 {
+    font-size: 1.15rem;
+    margin-top: 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
